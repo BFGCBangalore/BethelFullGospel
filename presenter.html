@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <title>Bible Presenter - Bethel Full Gospel Church</title>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="christmas/christmas-vibes.css">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600&display=swap');
     
@@ -533,9 +534,11 @@
         if (!raw) {
           if (blackoutEl) blackoutEl.style.display = 'none';
           if (tickerEl) tickerEl.style.display = 'none';
+          if (window.ChristmasVibes) window.ChristmasVibes.applyFromHubConfig(null);
           return;
         }
         const cfg = JSON.parse(raw);
+        if (window.ChristmasVibes) window.ChristmasVibes.applyFromHubConfig(cfg);
         if (blackoutEl) {
           blackoutEl.style.display = (cfg.emergency && cfg.emergency.blackout) ? 'block' : 'none';
         }
@@ -690,5 +693,6 @@
     });
 
   </script>
+  <script src="christmas/christmas-vibes.js"></script>
 </body>
 </html>

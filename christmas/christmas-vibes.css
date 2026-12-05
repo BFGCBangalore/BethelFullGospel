@@ -1,0 +1,166 @@
+/* =========================================================
+   Bethel Full Gospel Church — Seasonal Christmas Vibes Engine
+   Optical / Volumetric Stage Design (safe to delete after season)
+   ========================================================= */
+
+.xmas-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  display: none;
+  z-index: 2;
+  --xmas-glow-op: 0.8;
+  --xmas-asset-op: 0.85;
+  --xmas-star-op: 0.85;
+}
+
+.slide-canvas .xmas-overlay {
+  z-index: 1;
+}
+
+.xmas-overlay.active {
+  display: block;
+}
+
+/* Intensity scaling */
+.xmas-overlay.xmas-intensity-subtle {
+  --xmas-glow-op: 0.52;
+  --xmas-asset-op: 0.58;
+  --xmas-star-op: 0.55;
+}
+
+.xmas-overlay.xmas-intensity-classic {
+  --xmas-glow-op: 0.82;
+  --xmas-asset-op: 0.84;
+  --xmas-star-op: 0.84;
+}
+
+.xmas-overlay.xmas-intensity-festive {
+  --xmas-glow-op: 1;
+  --xmas-asset-op: 1;
+  --xmas-star-op: 1;
+}
+
+/* Unified Sanctuary Dark Canvas Override (Song Presenter Quick Mode protection) */
+body.xmas-sanctuary-active {
+  --bg: #03050c !important;
+  --text: #ffffff !important;
+  --highlight: #fbbf24 !important;
+  --text-shadow-strong: 0 4px 28px rgba(0, 0, 0, 0.85), 0 0 48px rgba(251, 191, 36, 0.14) !important;
+  --text-shadow-weak: 0 3px 20px rgba(0, 0, 0, 0.8) !important;
+}
+
+body.xmas-sanctuary-active .slide-canvas {
+  background: #03050c !important;
+}
+
+body.xmas-sanctuary-active .bg-gradient {
+  opacity: 0 !important;
+}
+
+body.xmas-sanctuary-active .lyrics-en,
+body.xmas-sanctuary-active .lyrics-kn,
+body.xmas-sanctuary-active .lyrics-hi {
+  color: #ffffff !important;
+}
+
+body.xmas-sanctuary-active #lyricsContent font[color="#000000"],
+body.xmas-sanctuary-active #lyricsContent font[color="black"],
+body.xmas-sanctuary-active #lyricsContent [style*="color: rgb(0, 0, 0)"],
+body.xmas-sanctuary-active #lyricsContent [style*="color:#000000"],
+body.xmas-sanctuary-active #lyricsContent [style*="color: #000000"],
+body.xmas-sanctuary-active #lyricsContent [style*="color: black"] {
+  color: #ffffff !important;
+}
+
+/* Stage Backdrops (Full-bleed 16:9 depth-of-field photography) */
+.xmas-backdrop {
+  display: none;
+  position: absolute;
+  inset: -2%;
+  width: 104%;
+  height: 104%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  animation: xmasBackdropDrift 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.xmas-style-snow_vibe .xmas-backdrop-snow {
+  display: block;
+  opacity: calc(var(--xmas-asset-op) * 0.92);
+}
+
+.xmas-style-christmas_day .xmas-backdrop-christmas {
+  display: block;
+  opacity: calc(var(--xmas-asset-op) * 0.94);
+}
+
+/* Deep Ambient Stage Grading */
+.xmas-ambient {
+  position: absolute;
+  inset: 0;
+  opacity: var(--xmas-glow-op);
+  transition: opacity 0.6s ease;
+}
+
+/* Style 1: December Season (Warm Velvet Sanctuary & Candlelight) */
+.xmas-style-season .xmas-ambient {
+  background:
+    radial-gradient(ellipse 68% 48% at 50% 106%, rgba(180, 83, 9, 0.24) 0%, rgba(120, 53, 15, 0.08) 45%, transparent 75%),
+    radial-gradient(ellipse 46% 42% at 6% 92%, rgba(153, 27, 27, 0.20) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 42% at 94% 92%, rgba(217, 119, 6, 0.18) 0%, transparent 72%),
+    radial-gradient(ellipse 55% 30% at 50% 0%, rgba(253, 224, 71, 0.09) 0%, transparent 72%);
+}
+
+/* Style 2: Winter Snow Vibe (Glacial Midnight Storm) */
+.xmas-style-snow_vibe .xmas-ambient {
+  background:
+    radial-gradient(ellipse 72% 55% at 50% 48%, rgba(2, 6, 23, 0.55) 0%, rgba(2, 6, 23, 0.18) 68%, transparent 100%),
+    radial-gradient(ellipse 65% 40% at 50% 102%, rgba(125, 211, 252, 0.16) 0%, transparent 74%);
+}
+
+/* Style 3: Bethlehem Starlight (Deep Indigo & Gold) */
+.xmas-style-starlight .xmas-ambient {
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 10%, rgba(30, 58, 138, 0.34) 0%, rgba(15, 23, 42, 0.15) 55%, transparent 80%),
+    radial-gradient(ellipse 55% 45% at 10% 95%, rgba(15, 23, 42, 0.55) 0%, transparent 75%),
+    radial-gradient(ellipse 55% 45% at 90% 95%, rgba(30, 41, 59, 0.5) 0%, transparent 75%),
+    radial-gradient(ellipse 50% 25% at 50% 100%, rgba(217, 119, 6, 0.12) 0%, transparent 75%);
+}
+
+/* Style 4: Christmas Day (Center Readability Scrim over Full-Bleed Bokeh Backdrop) */
+.xmas-style-christmas_day .xmas-ambient {
+  background:
+    radial-gradient(ellipse 62% 52% at 50% 52%, rgba(3, 5, 10, 0.62) 0%, rgba(3, 5, 10, 0.25) 68%, rgba(3, 5, 10, 0.12) 100%);
+}
+
+/* Cinematic Perimeter Vignette */
+.xmas-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 84% 78% at 50% 50%, transparent 56%, rgba(0, 0, 0, 0.52) 100%);
+}
+
+/* Himalayan alpine cool mist atmosphere when Snow Smoke is active */
+.xmas-snow-smoke .xmas-vignette {
+  background:
+    linear-gradient(to top, rgba(148, 163, 184, 0.20) 0%, rgba(186, 230, 253, 0.08) 42%, transparent 78%),
+    radial-gradient(ellipse 85% 78% at 50% 45%, transparent 52%, rgba(2, 6, 23, 0.58) 100%);
+}
+
+/* Optical Canvas (Starlight Rays + Bokeh Orbs + Fog + Snow/Wind) */
+.xmas-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes xmasBackdropDrift {
+  0% { transform: scale(1.0) translate3d(0, 0, 0); }
+  100% { transform: scale(1.05) translate3d(-0.8%, -0.6%, 0); }
+}
